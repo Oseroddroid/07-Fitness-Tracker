@@ -1,0 +1,58 @@
+{
+  "workouts": [
+    {
+      "_id": "fbeaad71e12ae3f55130ab08",
+      "date": "2026-11-27",
+      "type": "Cardio",
+      "duration": 60,
+      "calories": 480,
+      "note": "Course en ville, bon rythme.",
+      "createdAt": "2026-11-27T21:39:32.601Z",
+      "updatedAt": "2026-11-27T21:39:32.601Z"
+    },
+    {
+      "_id": "3a82cd39a5c8d65fa58bc6c9",
+      "date": "2026-11-26",
+      "type": "Musculation",
+      "duration": 45,
+      "calories": 320,
+      "note": "Haut du corps : pectoraux et épaules.",
+      "createdAt": "2026-11-27T21:39:31.601Z",
+      "updatedAt": "2026-11-27T21:39:31.601Z"
+    },
+    {
+      "_id": "4bc62307f966a9c07e99bfdf",
+      "date": "2026-11-25",
+      "type": "Yoga",
+      "duration": 30,
+      "calories": 120,
+      "note": "Séance douce pour récupérer.",
+      "createdAt": "2026-11-27T21:39:30.601Z",
+      "updatedAt": "2026-11-27T21:39:30.601Z"
+    },
+    {
+      "_id": "7eb93165db90f14a95abf5d9",
+      "date": "2026-11-24",
+      "type": "Natation",
+      "duration": 75,
+      "calories": 610,
+      "note": "Longues longueurs, technique crawl.",
+      "createdAt": "2026-11-27T21:39:29.601Z",
+      "updatedAt": "2026-11-27T21:39:29.601Z"
+    },
+    {
+      "_id": "c6ab77448f0c359ce106006d",
+      "date": "2026-11-23",
+      "type": "Cardio",
+      "duration": 90,
+      "calories": 720,
+      "note": "Vélo d’appartement, endurance.",
+      "createdAt": "2026-11-27T21:39:28.601Z",
+      "updatedAt": "2026-11-27T21:39:28.601Z"
+    }
+  ],
+  "goals": {
+    "minutes": 300,
+    "sessions": 5
+  }
+}

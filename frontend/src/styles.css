@@ -1,0 +1,276 @@
+/* Styles globaux — CSS pur, sans framework, pour que chaque règle soit lisible. */
+
+/* ---------- 1. Réinitialisation et variables ---------- */
+:root {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --ink: #17231e;
+  --muted: #66746d;
+  --accent: #14805e;
+  --accent-dark: #0f684d;
+  --danger: #c7444f;
+  --border: #dce5e0;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(23, 35, 30, 0.07);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; } /* padding + bordure inclus dans la largeur */
+
+body { margin: 0; min-height: 100vh; }
+
+h1, h2, h3 { margin: 0 0 .5rem; line-height: 1.2; }
+p { margin: 0 0 1rem; color: var(--muted); }
+
+.container { width: min(1120px, 92%); margin-inline: auto; }
+
+/* ---------- 2. Structure ---------- */
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+main.container { flex: 1; padding: 2.5rem 0 4rem; }
+
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-icon { font-size: 1.5rem; }
+.nav-links { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.nav-links > a:not(.btn) {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.nav-links > a.active { color: var(--accent); }
+
+.footer {
+  text-align: center;
+  padding: 1.4rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .85rem;
+  background: var(--surface);
+}
+
+/* ---------- 3. Boutons ---------- */
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  padding: .75rem 1.15rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s, transform .15s;
+}
+.btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.btn-small { padding: .45rem .7rem; font-size: .8rem; }
+.btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn-outline:hover { background: var(--accent); color: white; }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--bg); color: var(--ink); }
+.btn-danger { background: transparent; color: var(--danger); border: 1px solid #f0c9cc; }
+.btn-danger:hover { background: var(--danger); color: white; }
+.btn-active { background: var(--accent-dark); }
+
+/* ---------- 4. En-tête, accueil et filtres ---------- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.page-header h1 { font-size: 2rem; }
+.page-header p { margin: 0; }
+
+.hero {
+  background: linear-gradient(135deg, #e5f4ee, #d3ebe0);
+  border: 1px solid #c9e2d6;
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  margin-bottom: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.hero h2 { font-size: 1.5rem; }
+.hero p { margin: 0; }
+.hero-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr 1.2fr auto;
+  gap: .6rem;
+  margin-bottom: 1.8rem;
+}
+.filter-bar input,
+.filter-bar select,
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.filter-bar input:focus,
+.filter-bar select:focus,
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(20, 128, 94, .3);
+  border-color: var(--accent);
+}
+
+/* ---------- 5. Grille des séances ---------- */
+.workout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+.workout-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.card-icon {
+  height: 110px;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, #e5f4ee, #cfe9dc);
+}
+.workout-card-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+.workout-card-body h3 { font-size: 1.05rem; }
+.workout-meta { display: flex; gap: 1rem; font-weight: 700; font-size: .9rem; margin-bottom: .5rem; }
+.note { font-size: .85rem; font-style: italic; margin-top: auto; }
+.badge {
+  align-self: flex-start;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent);
+  background: #e5f4ee;
+  border-radius: 999px;
+  padding: .25rem .55rem;
+  margin-bottom: .6rem;
+}
+.card-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+
+/* ---------- 6. Messages ---------- */
+.alert { padding: .9rem 1rem; border-radius: 10px; margin-bottom: 1rem; }
+.alert-error { background: #ffecee; color: #9b2230; border: 1px solid #f6c8cd; }
+.alert-success { background: #e6f6ee; color: #0f684d; border: 1px solid #bfe6d3; }
+.empty-state { text-align: center; padding: 3rem; color: var(--muted); }
+
+/* ---------- 7. Formulaires ---------- */
+.form-page { max-width: 720px; margin-inline: auto; }
+.form-subtitle { margin-bottom: 1.5rem; }
+.workout-form,
+.goals-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.workout-form { display: grid; gap: 1rem; }
+.field { display: grid; gap: .35rem; font-size: .88rem; font-weight: 700; }
+.field textarea { resize: vertical; }
+.field-error { color: var(--danger); font-weight: 600; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.goals-form { display: grid; gap: 1rem; }
+.goals-panel .alert { margin: 1rem 0 0; }
+
+/* ---------- 8. Statistiques ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+  display: grid;
+  gap: .25rem;
+}
+.stat-icon { font-size: 1.5rem; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: .85rem; color: var(--muted); }
+
+.stats-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.3rem;
+}
+.panel-subtitle { font-size: .85rem; margin-bottom: 1rem; }
+.panel-foot { font-size: .8rem; margin: 1rem 0 0; }
+
+.progress-row { margin-bottom: 1rem; }
+.progress-label { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; margin-bottom: .35rem; }
+.progress-bar,
+.type-bar { height: 10px; background: #e8efeb; border-radius: 999px; overflow: hidden; }
+.progress-fill,
+.type-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+.by-type { display: grid; gap: .8rem; }
+.type-label { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: .3rem; }
+
+/* ---------- 9. Divers ---------- */
+.not-found { text-align: center; padding: 5rem 1rem; }
+.not-found h1 { font-size: 4rem; color: var(--accent); }
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 900px) {
+  .filter-bar { grid-template-columns: 1fr 1fr; }
+  .stats-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .field-row { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; }
+  .nav-links { gap: .7rem; }
+}
+@media (max-width: 520px) {
+  .filter-bar { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; align-items: flex-start; }
+}
